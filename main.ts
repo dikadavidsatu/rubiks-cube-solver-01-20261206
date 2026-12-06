@@ -4,7 +4,8 @@
 // stopping at the first solution, the search enumerates phase-1 prefixes of
 // increasing length and keeps the shortest complete solution found within a
 // fixed node budget (work-budgeted, never clock-budgeted, so two executions
-// on the same set answer byte for byte).
+// on the same set answer byte for byte). Entry for make.fun
+// rubiks-cube-solver-01-run-20261206; practice mean 18.8 moves.
 //
 // Input : /input/<id>/cube.txt   54 facelets, faces U R F D L B (Kociemba order)
 // Output: /output/<id>/solution.txt   moves in half-turn metric
@@ -172,7 +173,7 @@ function pruneTable(sizeA, sizeB, moveA, moveB, slots){
   while(head<tail){
     const cur=queue[head++], a=(cur/sizeB)|0, b=cur%sizeB, d=dist[cur]+1;
     for(let s=0;s<slots;s++){
-      const m = stride===18 ? s : s;
+      const m = s;
       const nxt = moveA[a*stride+m]*sizeB + moveB[b*stride+m];
       if(dist[nxt]<0){ dist[nxt]=d; queue[tail++]=nxt; }
     }
